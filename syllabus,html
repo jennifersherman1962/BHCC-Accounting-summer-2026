@@ -1,0 +1,678 @@
+This is a single HTML file containing embedded CSS and JavaScript. It is designed as an interactive, ADA-compliant syllabus based on the provided text for ACC 102 at Bunker Hill Community College, Summer 2026.
+
+### How to use this file:
+1.  Copy the entire code block below.
+2.  Save it as `interactive_syllabus.html` on your computer.
+3.  Open that file in any modern web browser (Chrome, Firefox, Safari, Edge).
+
+***
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus: ACC 102-01R Principles of Accounting II</title>
+    <style>
+        :root {
+            --primary-blue: #00467F; /* Example BHCC style blue - high contrast */
+            --secondary-blue: #00569D;
+            --text-dark: #212121;
+            --bg-light: #FFFFFF;
+            --bg-alt: #F4F4F4;
+            --border-color: #CCC;
+            --focus-outline: #FFD700; /* Gold focus state for accessibility */
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif; /* Basic sans-serif for readability */
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        a:focus, button:focus, input:focus, select:focus {
+            outline: 3px solid var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        /* Skip Navigation */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Instructor Setup Panel (Visual Design for Instructional Designer/Instructor) */
+        #setup-panel {
+            background-color: #e0f7fa;
+            border: 2px dashed var(--primary-blue);
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 8px;
+        }
+        #setup-panel h2 {
+            margin-top: 0;
+            color: var(--primary-blue);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        .btn-update {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-update:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        /* Main Content Container */
+        main, header, footer {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 2em; }
+        header p { margin: 5px 0 0; font-size: 1.2em; }
+
+        /* Quick Info Bar */
+        .quick-info {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        .quick-info-item {
+            flex: 1 1 200px;
+            padding: 10px;
+        }
+        .quick-info-item strong { display: block; color: var(--primary-blue); }
+
+        /* Accordion Styling */
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+        .accordion-header {
+            margin: 0;
+        }
+        .accordion-button {
+            width: 100%;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            text-align: left;
+            padding: 15px;
+            border: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-button:hover {
+            background-color: var(--bg-alt);
+        }
+        .accordion-button[aria-expanded="true"] {
+            background-color: var(--secondary-blue);
+            color: white;
+        }
+        .accordion-icon {
+            font-size: 0.8em;
+            transition: transform 0.2s;
+        }
+        .accordion-button[aria-expanded="true"] .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            display: none;
+            padding: 20px;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+        }
+        .accordion-content[aria-hidden="false"] {
+            display: block;
+        }
+
+        /* Content elements */
+        h2 { color: var(--primary-blue); border-bottom: 2px solid var(--primary-blue); padding-bottom: 5px; }
+        h3 { color: var(--secondary-blue); margin-top: 25px; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        
+        .critical-note {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ffeeba;
+        }
+
+        /* Accessibility: Color Contrast for links in context */
+        p a { color: #0056b3; text-decoration: underline; }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            min-width: 600px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: var(--bg-alt);
+            color: var(--primary-blue);
+        }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Special handling for Grading System table */
+        .grading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .grading-item {
+            background: var(--bg-alt);
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        /* Print styling */
+        @media print {
+            #setup-panel, .skip-link, .accordion-icon { display: none !important; }
+            .accordion-content { display: block !important; border: none !important; }
+            .accordion-button { background-color: #eee !important; color: black !important; page-break-after: avoid;}
+            body { font-size: 12pt; line-height: 1.5; }
+            a { text-decoration: none; color: black; }
+            a[href^="http"]:after { content: " (" attr(href) ") "; font-size: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="setup-panel" role="region" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">Instructor Setup Panel</h2>
+        <p>This panel is for configuration. Updates made here will apply to the syllabus view below.</p>
+        
+        <form id="syllabus-config-form">
+            <div class="form-group">
+                <label for="config-semester">Semester</label>
+                <input type="text" id="config-semester" value="Summer 2026">
+            </div>
+            
+            <div class="form-group">
+                <label for="config-instr-name">Instructor Name</label>
+                <input type="text" id="config-instr-name" value="Jennifer Sherman">
+            </div>
+            
+            <div class="form-group">
+                <label for="config-instr-email">Instructor Email</label>
+                <input type="email" id="config-instr-email" value="Jennifer.sherman@BHCC.EDU">
+            </div>
+
+            <div class="form-group">
+                <label for="config-drop-date">Last Day to Add/Drop</label>
+                <input type="date" id="config-drop-date" value="2026-07-21">
+            </div>
+
+            <div class="form-group">
+                <label for="config-start-date">First Day of Class (Mon 7/13/2026)</label>
+                <p style="font-size: 0.9em; margin-top:0;">Changing this will regenerate the entire 6-week Mon/Wed schedule dates.</p>
+                <input type="date" id="config-start-date" value="2026-07-13">
+            </div>
+
+            <button type="submit" class="btn-update">Update Syllabus View</button>
+        </form>
+    </div>
+
+    <header role="banner">
+        <h1>Bunker Hill Community College</h1>
+        <p><span id="display-semester">Summer 2026</span></p>
+    </header>
+
+    <main id="main-content" role="main">
+        <h2 id="course-title">ACC 102-01R Principles of Accounting II</h2>
+        
+        <div class="quick-info" role="region" aria-label="Course Quick Facts">
+            <div class="quick-info-item">
+                <strong>Meeting Times</strong>
+                Mon/Wed 12:30-3:45 PM
+            </div>
+            <div class="quick-info-item">
+                <strong>Location</strong>
+                Room: B217
+            </div>
+            <div class="quick-info-item">
+                <strong>Instructor</strong>
+                <span id="display-instr-name">Jennifer Sherman</span>
+                <a href="mailto:Jennifer.sherman@BHCC.EDU" id="display-instr-email">Jennifer.sherman@BHCC.EDU</a>
+            </div>
+            <div class="quick-info-item">
+                <strong>Office Hours</strong>
+                Mon/Wed 11:00 AM (Face to Face)
+                Location: B-122C
+            </div>
+        </div>
+
+        <div class="critical-note">
+            <strong>Important Date:</strong> Last day to Add/Drop: <span id="display-drop-date">July 21, 2026</span>.
+        </div>
+
+        <div class="accordion" id="syllabus-accordion">
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" aria-expanded="false" aria-controls="content-desc">
+                        Course Description & Outcomes
+                        <span class="accordion-icon" aria-hidden="true">&#9660;</span>
+                    </button>
+                </h3>
+                <div id="content-desc" class="accordion-content" aria-hidden="true">
+                    <h4>Description</h4>
+                    <p>This course will expand upon the basic concepts and theories that students learned in Principles of Accounting I. Students will be expected to apply their knowledge in a managerial decision-making mode.</p>
+                    <p>Areas studied include, but are not limited to, the following:</p>
+                    <ul>
+                        <li>Examine long-term assets and liabilities</li>
+                        <li>Financial statement analysis</li>
+                        <li>Transactions unique to the corporate business structure</li>
+                        <li>Bonds payable</li>
+                        <li>Planning and controlling using master budgets and cost behavior recognition utilizing cost-volume analysis</li>
+                        <li>Exposure to accounting for manufacturers</li>
+                    </ul>
+
+                    <h4>Course Outcomes</h4>
+                    <p>Upon successful completion of this course, students will be able to:</p>
+                    <ul>
+                        <li>Record the acquisition, depreciation, and disposal of long-term assets.</li>
+                        <li>Record transactions dealing with current liabilities including payroll.</li>
+                        <li>Acquire an understanding of corporations, become familiar with their legal characteristics, and be able to record transactions related to these entities.</li>
+                        <li>Record transactions dealing with long-term liabilities.</li>
+                        <li>Analyze financial reports using horizontal, vertical, and ratio analysis.</li>
+                        <li>To prepare and understand the statement of cash flows.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" aria-expanded="false" aria-controls="content-materials">
+                        Course Materials & Technology
+                        <span class="accordion-icon" aria-hidden="true">&#9660;</span>
+                    </button>
+                </h3>
+                <div id="content-materials" class="accordion-content" aria-hidden="true">
+                    <h4>Required Textbook & Access</h4>
+                    <p>Wild and Shaw, <em>Fundamental Accounting Principles</em>, 25th ed., New York, NY; McGraw-Hill/Irwin, 2025.</p>
+                    <p><strong>Required Other Materials:</strong> Connect Plus+ Access Card (for the 25th ed. of the text)</p>
+                    
+                    <div class="critical-note" style="margin-top:10px; margin-bottom:10px;">
+                        <strong>Note on Book Purchase:</strong> IF YOU PURCHASED THIS BOOK ANYTIME AFTER 6/30/23 ALONG WITH CONNECT ACCESS, YOU DO NOT HAVE TO RE-PURCHASE THE BOOK. THE CONNECT ACCESS IS GOOD FOR 1 YEAR. ANY ISSUES PLEASE SEE ME ASAP!
+                    </div>
+
+                    <p>Link to Access Connect: <a href="https://connect.mheducation.com/class/j-sherman-acc102-01r-mon-wed" target="_blank" rel="noopener noreferrer">https://connect.mheducation.com/class/j-sherman-acc102-01r-mon-wed</a></p>
+                    <p>Ensure your computer meets system requirements: <a href="http://connect.mheducation.com/connect/troubleshoot.do" target="_blank" rel="noopener noreferrer">Connect Troubleshoot Link</a></p>
+
+                    <h4>Other Required Materials</h4>
+                    <ul>
+                        <li>Calculator. (No other hand-held device is allowed during testing.)</li>
+                        <li>Regular, frequent access to a computer to access Connect online.</li>
+                        <li>Excel (can be accessed via Outlook exchange).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" aria-expanded="false" aria-controls="content-grading">
+                        Grading, Assignments & Quizzes
+                        <span class="accordion-icon" aria-hidden="true">&#9660;</span>
+                    </button>
+                </h3>
+                <div id="content-grading" class="accordion-content" aria-hidden="true">
+                    
+                    <h4>Basis for Student Grading</h4>
+                    <div class="table-responsive">
+                        <table aria-label="Grading breakdown by category">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Weight</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Participation</td><td>10%</td></tr>
+                                <tr><td>Quizzes (8)</td><td>45%</td></tr>
+                                <tr><td>Homework Assignments</td><td>10%</td></tr>
+                                <tr><td>Case Studies</td><td>15%</td></tr>
+                                <tr><td>Excel Assignments</td><td>10%</td></tr>
+                                <tr><td>Final (Financial Analysis Project)</td><td>10%</td></tr>
+                                <tr><strong><td>TOTAL</td><td>100%</td></strong></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Grading System</h4>
+                    <div class="grading-grid" role="region" aria-label="Numerical to letter grade conversion">
+                        <div class="grading-item">A: 94 – 100</div>
+                        <div class="grading-item">A-: 90 – 93</div>
+                        <div class="grading-item">B+: 87 – 89</div>
+                        <div class="grading-item">B: 83 – 86</div>
+                        <div class="grading-item">B-: 80 – 82</div>
+                        <div class="grading-item">C+: 77 – 79</div>
+                        <div class="grading-item">C: 70 – 76</div>
+                        <div class="grading-item">D: 60 – 69</div>
+                        <div class="grading-item">F: 0 – 59</div>
+                    </div>
+
+                    <h4>Assignment Details (Connect)</h4>
+                    <ul>
+                        <li><strong>Homework:</strong> Available for a limited time. Due at Midnight the day before the class on the due date. Each chapter provides possibility of earning 3 points; total points for homework is 30 points.</li>
+                        <li><strong>Quizzes:</strong> Online on CONNECT weekly. Closing date/time basically midnight the day before class.</li>
+                        <li><strong>Case Studies:</strong> Work in small groups in class, but EACH STUDENT SUBMITS A CASE in CONNECT no later than 5pm of the day of class.</li>
+                        <li><strong>Final Exam:</strong> Consists of a project where you will be conducting a financial analysis of a company. See attached handout for details.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" aria-expanded="false" aria-controls="content-policies">
+                        Course Policies & Responsibilities
+                        <span class="accordion-icon" aria-hidden="true">&#9660;</span>
+                    </button>
+                </h3>
+                <div id="content-policies" class="accordion-content" aria-hidden="true">
+                    <h4>Attendance & Participation (Critical)</h4>
+                    <p>Accounting builds continuously. Missing classes will impede your progress.</p>
+                    <ul>
+                        <li>Participation is worth 10 points of your final grade.</li>
+                        <li>"Life is allowed to interrupt once", after that participation grade will decline.</li>
+                        <li><strong>Missing more than 4 classes will result in an AUTOMATIC FAILURE.</strong></li>
+                    </ul>
+
+                    <h4>Late Work</h4>
+                    <p>Late work will not be accepted, and there will be no make-up assignments. In the event a student does not complete an assignment by the due date, the student will receive zero.</p>
+
+                    <h4>Methods of Instruction & Preparation</h4>
+                    <p>This class will consist of lecture, discussions, homework (problem solving), quizzes, and examinations. For this three-credit course, students should expect 2.5 hours a week of classroom instruction and a minimum of 5 hours of out-of-class student work.</p>
+                    <p><strong>Suggested Routine:</strong></p>
+                    <ol>
+                        <li><strong>Before class:</strong> Read lecture slides, articles, watch instructional videos (when available). Come to class having read the assigned chapter.</li>
+                        <li><strong>In class:</strong> Take notes and ask questions.</li>
+                        <li><strong>After class (if struggling):</strong> Make appointment for office hours OR go to the Tutoring Center in the Library (N Building, 4th floor).</li>
+                    </ol>
+
+                    <h4>Communication Email Policy</h4>
+                    <p>E-mail is the best way to contact me. Use your official BHCC student e-mail account. Expect general answers within 48 hours during the week; longer response time over the weekend. Check account daily.</p>
+                    <p><strong>Requirements for email:</strong></p>
+                    <ul>
+                        <li>Student Name, Course, and Section in the subject line!</li>
+                        <li>Proper punctuation & capitalization (no text-like messages).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" aria-expanded="false" aria-controls="content-schedule">
+                        Course Outline & Schedule
+                        <span class="accordion-icon" aria-hidden="true">&#9660;</span>
+                    </button>
+                </h3>
+                <div id="content-schedule" class="accordion-content" aria-hidden="true">
+                    <p>Meeting types: F2F = Face to Face.</p>
+                    <p>Connect Homework Assignments are due at Midnight the day *before* class on the listed due date (see Grading policies). Case Studies are due 5pm day of class.</p>
+                    
+                    <div class="table-responsive">
+                        <table id="schedule-table" aria-label="Weekly course schedule">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Week</th>
+                                    <th scope="col">Date (Mon)</th>
+                                    <th scope="col">Meeting</th>
+                                    <th scope="col">Topics/Chapters</th>
+                                    <th scope="col">Main Assignment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button" aria-expanded="false" aria-controls="content-college">
+                        College Policies & Support
+                        <span class="accordion-icon" aria-hidden="true">&#9660;</span>
+                    </button>
+                </h3>
+                <div id="content-college" class="accordion-content" aria-hidden="true">
+                    <h4>Originality of Work (Academic Integrity)</h4>
+                    <p>Cheating and plagiarism are punishable offenses and are behaviors that are not tolerated at BHCC. Plagiarism is taking credit for another's work without citation. Cheating includes knowingly giving/receiving unauthorized assistance.</p>
+                    <p>Offenses may result in failure for the course, suspension, probation, or dismissal from the College.</p>
+                    
+                    <h4>Students with Disabilities</h4>
+                    <p>BHCC is dedicated to assisting members of the BHCC community with documented physical and/or learning disabilities.</p>
+                    <p>To request accommodations, contact the Disability Support Services Office at 617-228-2327 as early as possible. Visit: <a href="http://www.bhcc.mass.edu/disabilitysupportservices/" target="_blank" rel="noopener noreferrer">http://www.bhcc.mass.edu/disabilitysupportservices/</a>.</p>
+
+                    <h4>Connect Technical Support (McGraw-Hill)</h4>
+                    <p>Contact Customer Support if having trouble registering or accessing Connect. Live chat, email, and phone support are available 7 days a week. Save your case number.</p>
+                    <ul>
+                        <li>Website: <a href="http://www.mhhe.com/support" target="_blank" rel="noopener noreferrer">www.mhhe.com/support</a></li>
+                        <li>Phone: (800) 331-5094</li>
+                    </ul>
+                    
+                    <h4>Pandemic Student Support</h4>
+                    <p>If the pandemic impacts your ability to participate (sickness, childcare, work changes), contact me as soon as possible. Knowing early helps me connect you to college resources.</p>
+                </div>
+            </div>
+
+        </div> </main>
+
+    <footer role="contentinfo">
+        <p>Bunker Hill Community College - Syllabus generated Summer 2026</p>
+    </footer>
+
+    <script>
+        // --- 1. Accessibility: Accordion Logic ---
+        const accordion = document.getElementById('syllabus-accordion');
+        const buttons = accordion.querySelectorAll('.accordion-button');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                const contentId = button.getAttribute('aria-controls');
+                const content = document.getElementById(contentId);
+
+                // Close all other items (optional, makes it easier to navigate)
+                buttons.forEach(otherButton => {
+                    if (otherButton !== button) {
+                        otherButton.setAttribute('aria-expanded', 'false');
+                        const otherContentId = otherButton.getAttribute('aria-controls');
+                        document.getElementById(otherContentId).setAttribute('aria-hidden', 'true');
+                    }
+                });
+
+                // Toggle current item
+                button.setAttribute('aria-expanded', !expanded);
+                content.setAttribute('aria-hidden', expanded);
+            });
+        });
+
+        // --- 2. Feature: Update Dates and Instructor Logic ---
+
+        // Schedule Data Structure (Topics are static based on syllabus text)
+        const scheduleData = [
+            { week: 1, monTopic: "Introductions", wedTopic: "Chapter 10" },
+            { week: 2, monTopic: "Chapter 11", wedTopic: "Chapter 12" },
+            { week: 3, monTopic: "Chapter  13", wedTopic: "OPEN/CATCH UP" },
+            { week: 4, monTopic: "OPEN/CATCH UP", wedTopic: "Chapter 14" },
+            { week: 5, monTopic: "Chapter 15", wedTopic: "Chapter 16" },
+            { week: 6, monTopic: "Chapter 17", wedTopic: "Wrap Up (Excel, Final due)" }
+        ];
+
+        // Utility: Format date for display (e.g., July 13, 2026)
+        function formatDateDisplay(dateObj) {
+            return dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Utility: Format date for standard table (e.g., 7/13/2026)
+        function formatDateTable(dateObj) {
+            return (dateObj.getMonth() + 1) + '/' + dateObj.getDate() + '/' + dateObj.getFullYear();
+        }
+
+        // Utility: Format date for input[type=date] (YYYY-MM-DD)
+        function formatDateInput(dateObj) {
+            return dateObj.toISOString().split('T')[0];
+        }
+
+        // Function to regenerate the schedule table based on a start date
+        function generateSchedule(startDateStr) {
+            const tableBody = document.getElementById('schedule-body');
+            tableBody.innerHTML = ''; // Clear existing
+
+            let currentMon = new Date(startDateStr);
+            // Ensure the date is treated as local date, avoiding timezone shifts
+            currentMon.setMinutes(currentMon.getMinutes() + currentMon.getTimezoneOffset());
+
+            scheduleData.forEach((weekData, index) => {
+                // Calculate Monday Date
+                let monDate = new Date(currentMon);
+                
+                // Calculate Wednesday Date (+2 days)
+                let wedDate = new Date(currentMon);
+                wedDate.setDate(monDate.getDate() + 2);
+
+                // Calculate Assignment Due Date (The Sunday after - based on syllabus text 7/19 due for week 1)
+                // However, grading policy 75/83 says "Midnight day before class". 
+                // Syllabus schedule (source 132) says Sunday. We adhere to the schedule provided (Sunday).
+                let dueSunday = new Date(currentMon);
+                dueSunday.setDate(monDate.getDate() + 6);
+
+
+                // Create Monday Row (with Week span)
+                const rowMon = document.createElement('tr');
+                rowMon.innerHTML = `
+                    <td rowspan="2" style="vertical-align: top; font-weight: bold;">${weekData.week}</td>
+                    <td>${formatDateTable(monDate)}</td>
+                    <td>F2F</td>
+                    <td>${weekData.monTopic}</td>
+                    <td>CONNECT Homework / Quiz</td>
+                `;
+                tableBody.appendChild(rowMon);
+
+                // Create Wednesday Row
+                const rowWed = document.createElement('tr');
+                let wedAssignment = weekData.week === 6 ? "Excel, Final Due" : "CONNECT Homework / Quiz";
+                
+                // Special case for Sunday due dates mentioned in schedule
+                let dueInfo = weekData.week <= 6 ? `<br><em>(Assignments due Sunday ${formatDateTable(dueSunday)})</em>` : '';
+                if(weekData.week === 6) dueInfo = ''; // Week 6 due info handled by topic
+
+                rowWed.innerHTML = `
+                    <td>${formatDateTable(wedDate)}</td>
+                    <td>F2F</td>
+                    <td>${weekData.wedTopic}</td>
+                    <td>Case Study (by 5pm)$ ${dueInfo}</td>
+                `;
+                tableBody.appendChild(rowWed);
+
+                // Advance to next Monday (+7 days)
+                currentMon.setDate(currentMon.getDate() + 7);
+            });
+        }
+
+        // Function to update display elements based on form inputs
+        function updateSyllabusView(e) {
+            if(e) e.preventDefault(); // Prevent page reload if called by form submit
+
+            // Get Form Values
+            const semester = document.getElementById('config-semester').value;
+            const instrName = document.getElementById('config-instr-name').value;
+            const instrEmail = document.getElementById('config-instr-email').value;
+            const dropDateInput = document.getElementById('config-drop-date').value;
+            const startDateStr = document.getElementById('config-start-date').value;
+
+            // Update Header/QuickInfo
+            document.getElementById('display-semester').textContent = semester;
+            document.getElementById('display-instr-name').textContent = instrName;
+            const emailLink = document.getElementById('display-instr-email');
+            emailLink.textContent = instrEmail;
+            emailLink.href = `mailto:${instrEmail}`;
+
+            // Update Drop Date
+            if(dropDateInput) {
+                let dDate = new Date(dropDateInput);
+                // Adjust for timezone offset for date input
+                dDate.setMinutes(dDate.getMinutes() + dDate.getTimezoneOffset());
+                document.getElementById('display-drop-date').textContent = formatDateDisplay(dDate);
+            }
+
+            // Regenerate Schedule
+            generateSchedule(startDateStr);
+        }
+
+        // Initialize view on load
+        window.addEventListener('load', () => {
+            updateSyllabusView(); // Run once with defaults
+            
+            // Handle Form Submission
+            const form = document.getElementById('syllabus-config-form');
+            form.addEventListener('submit', updateSyllabusView);
+        });
+
+    </script>
+</body>
+</html>
+```
